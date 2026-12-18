@@ -1,0 +1,29 @@
+@startuml context
+left to right direction
+skinparam shadowing false
+skinparam rectangleStyle slightRoundedCorner
+
+title Context Diagram - Campus Library System
+
+' Primary actors (left)
+actor "Member\n(Student, Staff)" as Member
+actor "Librarian" as Librarian
+actor "Visitor\n(anonymous)" as Visitor
+
+' System boundary (center, no use cases yet)
+rectangle "Campus Library System" as CLS #EEF4FF {
+}
+
+' Supporting actors (right)
+rectangle "University IdP" <<actor>> as IdP
+rectangle "CampusPay" <<actor>> as CampusPay
+rectangle "Mail relay" <<actor>> as MailRelay
+
+Member -- CLS
+Librarian -- CLS
+Visitor -- CLS
+
+CLS -- IdP
+CLS -- CampusPay
+CLS -- MailRelay
+@enduml

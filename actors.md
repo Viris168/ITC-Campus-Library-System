@@ -3,14 +3,15 @@
 ## Candidates
 | Noun from R1-R10 / Case Study | Actor / inside / not an actor | Reason |
 |-------------------------------|-------------------------------|--------|
-| Student | actor | Interacts with the system to borrow, return, reserve, pay fines, and view loans; grouped under the **Member** role (R1-R5, R9). |
-| Staff | actor | Shares the exact same goals and permissions as Student; grouped under the **Member** role (R1-R5, R9). |
-| Member | actor | Unified primary role representing students and staff who authenticate with a university card (R1-R5, R8-R10). |
-| Librarian | actor | Primary human role who manages the catalogue, extends loans, and waives fines (R6, R7). |
+| Student | actor | Specializes **Member** (`Student --\|> Member`) to borrow, return, reserve, pay fines, view account, and request ILL loans (R1-R5, R9, R11). |
+| Staff | actor | Specializes **Member** (`Staff --\|> Member`) for all member goals, and additionally submits purchase suggestions via `UC-12 Request purchase` (R1-R5, R9, R11; director interview / OQ-7). |
+| Member | actor | Abstract/general primary role representing students and staff who authenticate with a university card (R1-R5, R8-R11). |
+| Librarian | actor | Primary human role who manages the catalogue, extends loans, waives fines, and receives/returns ILL partner items (R6, R7, R12, R13). |
 | Anonymous visitor | actor | Primary human role who searches the catalogue without authenticating (R9). |
 | University identity provider (IdP) | actor | External supporting system (OpenID Connect) that authenticates university cards (R10). |
 | CampusPay | actor | External supporting payment provider that collects fine payments online (R5). |
 | University mail relay | actor | External supporting system that delivers notification e-mails sent by the library system (R8). |
+| Partner library (via ILL Hub) | actor | *(Challenge / ILL subsystem)* External consortium system that acts as **supporting** actor when ITC borrows/tracks items (`UC-13`–`UC-15`, R11–R13) and **primary** actor when requesting campus copies (`UC-16`, R14). |
 | Self-service kiosk | not an actor | Hardware/UI delivery channel through which Members interact with the system, not a role with independent goals (R1, R2). |
 | Desk terminal | not an actor | Hardware/UI delivery channel used at the library desk, not an external actor (R1, R2). |
 | University card | not an actor | Physical/digital identification token presented by a Member and verified via the IdP (R1, R10). |
@@ -27,12 +28,13 @@
 ## Actors
 | Id | Actor | Kind (person/system) | Primary / supporting | Goals or service | From |
 |----|-------|----------------------|----------------------|------------------|------|
-| A1 | Member (Student, Staff) | person | primary | Borrow and return books, reserve books, pay fines, search catalogue, view loans/reservations/fines | R1-R5, R9 |
-| A2 | Librarian | person | primary | Manage catalogue (add titles/copies, update details, withdraw damaged copies), extend loans, waive fines | R6, R7 |
+| A1 | Member (Student, Staff) | person | primary | Borrow and return books, reserve books, pay fines, search catalogue, view loans/reservations/fines, request ILL; `Staff` also suggests purchases (`UC-12`, OQ-7) | R1-R5, R8-R11 |
+| A2 | Librarian | person | primary | Manage catalogue (add titles/copies, update details, withdraw damaged copies), extend loans, waive fines, receive/return partner ILL items | R6, R7, R12, R13 |
 | A3 | Visitor (anonymous) | person | primary | Search the catalogue without logging in | R9 |
 | A4 | University IdP | system | supporting | Authenticates university cards via OpenID Connect | R1, R10 |
 | A5 | CampusPay | system | supporting | Collects online fine payments | R5 |
-| A6 | Mail relay | system | supporting | Delivers notification e-mails (due-date reminders, reservation ready, fine issued) | R8 |
+| A6 | Mail relay | system | supporting | Delivers notification e-mails (due-date reminders, reservation/ILL ready, fine issued) | R8 |
+| A7 | Partner library (via ILL Hub) | system | primary & supporting | *(Challenge / ILL)* **Supporting:** fulfils ITC ILL requests, receipts, and returns (`UC-13`–`UC-15`); **Primary:** requests available campus copies (`UC-16`) | R11-R14 |
 
 ## Boundary: "Campus Library System"
 Inside:

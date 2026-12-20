@@ -1,0 +1,81 @@
+@startuml packages
+top to bottom direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam nodesep 45
+skinparam ranksep 50
+skinparam packagePadding 12
+
+title Use Case Package Diagram - Campus Library System (UC-01..UC-16)
+
+package "Payments" as Payments {
+  usecase "UC-04 Pay fine"   as UC04
+  usecase "UC-09 Waive fine" as UC09
+  UC04 -[hidden]down-> UC09
+}
+
+package "Catalogue" as Catalogue {
+  usecase "UC-05 Search catalogue" as UC05
+  usecase "UC-07 Manage catalogue" as UC07
+  usecase "UC-12 Request purchase" as UC12
+  UC05 -[hidden]down-> UC07
+  UC07 -[hidden]down-> UC12
+}
+
+package "Inter-library loans" as ILL {
+  usecase "UC-13 Request inter-library loan" as UC13
+  usecase "UC-14 Receive partner item"       as UC14
+  usecase "UC-15 Return partner item"        as UC15
+  usecase "UC-16 Lend copy to partner"       as UC16
+  UC13 -[hidden]down-> UC14
+  UC14 -[hidden]down-> UC15
+  UC15 -[hidden]down-> UC16
+}
+
+package "Circulation" as Circulation {
+  usecase "UC-01 Borrow book"     as UC01
+  usecase "UC-02 Return book"     as UC02
+  usecase "UC-03 Reserve book"    as UC03
+  usecase "UC-06 View my account" as UC06
+  usecase "UC-08 Extend loan"     as UC08
+  usecase "UC-11 Authenticate"    as UC11
+  UC01 -[hidden]down-> UC02
+  UC02 -[hidden]down-> UC03
+  UC06 -[hidden]down-> UC08
+  UC08 -[hidden]down-> UC11
+  UC01 -[hidden]right-> UC06
+}
+
+package "Notifications" as Notifications {
+  usecase "UC-10 Send due-date reminders" as UC10
+}
+
+Payments -[hidden]right-> Catalogue
+
+' ---- acyclic <<use>> dependencies (strict DAG: no cycles) ----
+' Direct <<include>> / <<extend>> dependencies (5 edges):
+'   Payments -> Circulation : UC-04 includes UC-11, extends UC-02
+'   Payments -> ILL         : UC-04 extends UC-15
+'   Catalogue -> Circulation: UC-12 includes UC-11
+'   Catalogue -> ILL        : UC-12 extends UC-13
+'   ILL -> Circulation      : UC-13 includes UC-11
+Payments  ..> ILL         : <<use>>
+Catalogue ..> ILL         : <<use>>
+Payments  ...> Circulation : <<use>>
+Catalogue ...> Circulation : <<use>>
+ILL       ..> Circulation : <<use>>
+
+' Shared outbound R8 e-mail notification dispatch via Mail relay (2 edges):
+'   (not literal <<include>>/<<extend>> calls to UC-10)
+ILL         ...> Notifications : <<use>> (R8 mail)
+Circulation ..>  Notifications : <<use>> (R8 mail)
+
+legend right
+  **<<use>> edge basis**
+  * Payments, Catalogue, ILL -> Circulation / ILL:
+    direct <<include>> or <<extend>> relationships
+  * ILL, Circulation -> Notifications:
+    shared outbound R8 e-mail dispatch (Mail relay),
+    not direct <<include>>/<<extend>> calls to UC-10
+endlegend
+@enduml

@@ -1,44 +1,59 @@
 # Requirements-to-Use-Cases Traceability Matrix — Campus Library System
 
-## 1. Requirements × Use Cases Matrix (`R1`–`R10` vs. `UC-01`–`UC-12`)
+## 1. Requirements × Use Cases Matrix (`R1`–`R14` vs. `UC-01`–`UC-16`)
 
-Cells mark `x` where a use case's main success scenario covers the requirement, or `x (<ext>)` where specific extension/step clauses in `specs/` enforce it.
+Cells mark `x` where a use case's main success scenario covers the requirement, or `x (<ext>)` where specific extension/step clauses in `specs/` enforce it. Requirements `R11`–`R14` and use cases `UC-13`–`UC-16` extend the core system for the regional Inter-Library Loan (ILL) consortium (`diagrams/ill.puml`, `diagrams/packages.puml`, `docs/scope.md`).
 
-| Req | Summary | UC-01 | UC-02 | UC-03 | UC-04 | UC-05 | UC-06 | UC-07 | UC-08 | UC-09 | UC-10 | UC-11 | UC-12 | Test class (JUnit 6) |
-|-----|---------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|----------------------|
-| **R1** | Borrow available copy with university card (desk or kiosk) | `x` | | | | | | | | | | `x` | | `BorrowBookTest`, `AuthenticateTest` |
-| **R2** | Return borrowed copy; close loan immediately | | `x` | | | | | | | | | | | `ReturnBookTest` |
-| **R3** | Reserve on-loan book; hold 3 days on return for reserver | `x (4a, 4b)` | `x (6a)` | `x` | | | | | | | | | | `ReserveBookTest`, `BorrowBookTest`, `ReturnBookTest` |
-| **R4** | Late return fine `0.50`/day; fine `> 10.00` blocks borrowing | `x (3, 3a)` | `x (5a)` | | `x` | | | | | `x` | | | | `BorrowBookTest`, `ReturnBookTest`, `PayFineTest`, `WaiveFineTest` |
-| **R5** | Pay outstanding fines online through CampusPay | | | | `x` | | | | | | | | | `PayFineTest` |
-| **R6** | Librarian manages catalogue (add/update, withdraw damaged) | | `x (3b)` | | | | | `x` | | | | | | `ManageCatalogueTest`, `ReturnBookTest` |
-| **R7** | Librarian extends loan or waives fine with recorded reason | | | | | | | | `x` | `x` | | | | `ExtendLoanTest`, `WaiveFineTest` |
-| **R8** | E-mail via Mail relay (2-day due reminder, reservation ready, fine issued) | | `x (5a, 6a)` | | | | | | | | `x` | | | `SendDueDateRemindersTest`, `ReturnBookTest` |
-| **R9** | Anonymous catalogue search; member views loans, reservations, fines | | | | | `x` | `x` | | | | | | | `SearchCatalogueTest`, `ViewAccountTest` |
-| **R10** | Verify member identity via University IdP; never store passwords | `x (2, 2a, 2b)` | `x (2, 2a)` | `x` | `x (2, 2a)` | | `x` | | | | | `x` | | `AuthenticateTest`, `BorrowBookTest`, `ReturnBookTest`, `ReserveBookTest`, `PayFineTest`, `ViewAccountTest` |
+| Req | Summary | UC-01 | UC-02 | UC-03 | UC-04 | UC-05 | UC-06 | UC-07 | UC-08 | UC-09 | UC-10 | UC-11 | UC-12 | UC-13 | UC-14 | UC-15 | UC-16 | Test class (JUnit 6) |
+|-----|---------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|----------------------|
+| **R1** | Borrow available copy with university card (desk or kiosk) | `x` | | | | | | | | | | `x` | | | | | | `BorrowBookTest`, `AuthenticateTest` |
+| **R2** | Return borrowed copy; close loan immediately | | `x` | | | | | | | | | | | | | `x (2)` | | `ReturnBookTest`, `ReturnPartnerItemTest` |
+| **R3** | Reserve on-loan book; hold 3 days on return for reserver | `x (4a, 4b)` | `x (6a)` | `x` | | | | | | | | | | | `x (5, 5a)` | | `x (2, 2a)` | `ReserveBookTest`, `BorrowBookTest`, `ReturnBookTest`, `ReceivePartnerItemTest`, `LendCopyToPartnerTest` |
+| **R4** | Late return fine `0.50`/day; fine `> 10.00` blocks borrowing | `x (3, 3a)` | `x (5a)` | | `x` | | | | | `x` | | | | `x (2)` | | `x (4a)` | | `BorrowBookTest`, `ReturnBookTest`, `PayFineTest`, `WaiveFineTest`, `RequestInterLibraryLoanTest`, `ReturnPartnerItemTest` |
+| **R5** | Pay outstanding fines online through CampusPay | | | | `x` | | | | | | | | | | | | | `PayFineTest` |
+| **R6** | Librarian manages catalogue (add/update, withdraw damaged) | | `x (3b)` | | | | | `x` | | | | | | | | | | `ManageCatalogueTest`, `ReturnBookTest` |
+| **R7** | Librarian extends loan or waives fine with recorded reason | | | | | | | | `x` | `x` | | | | | | | | `ExtendLoanTest`, `WaiveFineTest` |
+| **R8** | E-mail via Mail relay (2-day due reminder, reservation/ILL ready, fine issued) | | `x (5a, 6a)` | | | | | | | | `x` | | | | `x (6)` | `x (4a)` | | `SendDueDateRemindersTest`, `ReturnBookTest`, `ReceivePartnerItemTest`, `ReturnPartnerItemTest` |
+| **R9** | Anonymous catalogue search; member views loans, reservations, fines | | | | | `x` | `x` | | | | | | | | | | | `SearchCatalogueTest`, `ViewAccountTest` |
+| **R10** | Verify member identity via University IdP; never store passwords | `x (2, 2a, 2b)` | `x (2, 2a)` | `x` | `x (2, 2a)` | | `x` | | | | | `x` | `x` | `x (2)` | | | | `AuthenticateTest`, `BorrowBookTest`, `ReturnBookTest`, `ReserveBookTest`, `PayFineTest`, `ViewAccountTest`, `RequestInterLibraryLoanTest` |
+| **R11** | Member requests title not owned locally from partner library via ILL Hub API | | | | | | | | | | | `x` | `x (ext)` | `x` | | | | `RequestInterLibraryLoanTest`, `RequestPurchaseTest` |
+| **R12** | Librarian receives shipped partner item, holds for member, sends arrival e-mail | | | | | | | | | | | | | | `x` | | | `ReceivePartnerItemTest` |
+| **R13** | Librarian closes member ILL loan, assesses overdue fine, dispatches partner return | | | | `x (ext)` | | | | | | | | | | | `x` | | `ReturnPartnerItemTest`, `PayFineTest` |
+| **R14** | Partner library requests campus copy via ILL Hub API; lend available unreserved copy | | | | | | | | | | | | | | | | `x` | `LendCopyToPartnerTest` |
 
 ---
 
-## 2. Planned JUnit 6 Test Classes (One per Use Case) & Scenario Methods
+## 2. JUnit 6 Test Plan Classes (`src/test/java/edu/itc/library/usecases/`) & Scenario Methods
 
-### Use Case → JUnit 6 Test Class Mapping
+Run any single use case test suite via JUnit 6 `@Tag("UC-nn")`:
 
-| Use Case | Planned JUnit 6 Test Class | Test Seam / Collaborator Doubles |
-|----------|----------------------------|----------------------------------|
-| `UC-01` Borrow book | `BorrowBookTest` | `IdentityProviderPort` stub, `LoanRepository`, `CatalogueRepository`, `FineQuery` |
-| `UC-02` Return book | `ReturnBookTest` | `IdentityProviderPort` stub, `MailRelayPort` spy, `Clock.fixed(...)` |
-| `UC-03` Reserve book | `ReserveBookTest` | `IdentityProviderPort` stub, `ReservationQueueRepository` |
-| `UC-04` Pay fine | `PayFineTest` | `IdentityProviderPort` stub, `CampusPayPort` mock/fake (idempotency reference check) |
-| `UC-05` Search catalogue | `SearchCatalogueTest` | Anonymous context (no IdP token required), `CatalogueRepository` fixture |
-| `UC-06` View my account | `ViewAccountTest` | `IdentityProviderPort` stub, read-model projection of loans, reservations, fines |
-| `UC-07` Manage catalogue | `ManageCatalogueTest` | Librarian session, `CatalogueRepository` (add title/copy, update metadata, withdraw copy) |
-| `UC-08` Extend loan | `ExtendLoanTest` | Librarian session, non-blank reason validation (`R7`), updated due date |
-| `UC-09` Waive fine | `WaiveFineTest` | Librarian session, non-blank reason validation (`R7`), cleared fine balance (`R4`) |
-| `UC-10` Send due-date reminders | `SendDueDateRemindersTest` | Injected `java.time.Clock` (`dueDate.minusDays(2)`), `MailRelayPort` spy |
-| `UC-11` Authenticate | `AuthenticateTest` | `IdentityProviderPort` OIDC token stub/mock; assertion that no password column/hash exists (`R10`) |
-| `UC-12` Request purchase | `RequestPurchaseTest` | Staff role assertion (`Student` rejected with `FORBIDDEN`); `@Disabled("Pending OQ-7")` until PO confirms `R11` |
+```bash
+./mvnw test -Dgroups=UC-01
+./mvnw -q test -Dgroups=UC-13
+```
 
-### Scenario Test Methods for the Three Specified Use Cases (`UC-01`, `UC-02`, `UC-04`)
+### Use Case → JUnit 6 Test Class & Package Mapping
+
+| Use Case | Package | JUnit 6 Test Class (`@Tag`) | Test Seam / Collaborator Doubles |
+|----------|---------|-----------------------------|----------------------------------|
+| `UC-01` Borrow book | Circulation | `BorrowBookTest` (`UC-01`) | `IdentityProviderPort` stub, `LoanRepository`, `CatalogueRepository`, `FineQuery` |
+| `UC-02` Return book | Circulation | `ReturnBookTest` (`UC-02`) | `IdentityProviderPort` stub, `MailRelayPort` spy, `Clock.fixed(...)` |
+| `UC-03` Reserve book | Circulation | `ReserveBookTest` (`UC-03`) | `IdentityProviderPort` stub, `ReservationQueueRepository` |
+| `UC-04` Pay fine | Payments | `PayFineTest` (`UC-04`) | `IdentityProviderPort` stub, `CampusPayPort` mock/fake (idempotency reference check) |
+| `UC-05` Search catalogue | Catalogue | `SearchCatalogueTest` (`UC-05`) | Anonymous context (no IdP token required), `CatalogueRepository` fixture |
+| `UC-06` View my account | Circulation | `ViewAccountTest` (`UC-06`) | `IdentityProviderPort` stub, read-model projection of loans, reservations, ILL requests, fines |
+| `UC-07` Manage catalogue | Catalogue | `ManageCatalogueTest` (`UC-07`) | Librarian session, `CatalogueRepository` (add title/copy, update metadata, withdraw copy) |
+| `UC-08` Extend loan | Circulation | `ExtendLoanTest` (`UC-08`) | Librarian session, non-blank reason validation (`R7`), updated due date |
+| `UC-09` Waive fine | Payments | `WaiveFineTest` (`UC-09`) | Librarian session, non-blank reason validation (`R7`), cleared fine balance (`R4`) |
+| `UC-10` Send due-date reminders | Notifications | `SendDueDateRemindersTest` (`UC-10`) | Injected `java.time.Clock` (`dueDate.minusDays(2)`), `MailRelayPort` spy |
+| `UC-11` Authenticate | Circulation | `AuthenticateTest` (`UC-11`) | `IdentityProviderPort` OIDC token stub/mock; assertion that no password column/hash exists (`R10`) |
+| `UC-12` Request purchase | Catalogue | `RequestPurchaseTest` (`UC-12`) | Staff role assertion (`Student` rejected with `FORBIDDEN`); `@Disabled("Pending OQ-7")` until PO confirms |
+| `UC-13` Request inter-library loan | Inter-library loans | `RequestInterLibraryLoanTest` (`UC-13`) | `IdentityProviderPort` stub, `IllHubClientPort` mock/fake (idempotent request key, retry queue) |
+| `UC-14` Receive partner item | Inter-library loans | `ReceivePartnerItemTest` (`UC-14`) | Librarian session, `IllHubClientPort` mock, `MailRelayPort` spy, `Clock.fixed(...)` for hold expiry |
+| `UC-15` Return partner item | Inter-library loans | `ReturnPartnerItemTest` (`UC-15`) | Librarian session, `IllHubClientPort` mock, `MailRelayPort` spy, `FineLedger` (`0.50`/day overdue) |
+| `UC-16` Lend copy to partner | Inter-library loans | `LendCopyToPartnerTest` (`UC-16`) | Inbound `IllHubWebhookController` / `IllLendingService`, `CatalogueRepository`, `ReservationQueueRepository` |
+
+### Scenario Test Methods for Specified Core Use Cases (`UC-01`, `UC-02`, `UC-04`)
 
 - **`BorrowBookTest` (`specs/UC-01-borrow-book.md` & `specs/UC-01-borrow-book.feature`):**
   - `mainSuccessScenario` — authenticated member with `10.00` fine (`<= 10.00` cap) borrows `AVAILABLE` copy; loan created with 28-day due date and copy marked `ON_LOAN`
@@ -65,64 +80,101 @@ Cells mark `x` where a use case's main success scenario covers the requirement, 
   - `ext6aCampusPayDeclinesPayment` — payment declined; attempt recorded and retry offered reusing the same payment reference
   - `ext7aConfirmationTimeoutMarksPendingAndPollsIdempotently` — CampusPay confirmation times out; payment marked `PENDING` (fine not marked paid) and status polled with the same idempotent reference until resolved
 
+### Scenario Test Methods for Specified ILL Subsystem Use Cases (`UC-13`–`UC-16`)
+
+- **`RequestInterLibraryLoanTest` (`specs/UC-13-request-ill.md`):**
+  - `mainSuccessScenario` — authenticated member within fine cap forwards request to partner library via ILL Hub (`REQUESTED`)
+  - `ext3aTitleNotAvailable` — no partner holds lendable copy (`TITLE_NOT_IN_CONSORTIUM`); offers `UC-12 Request purchase` if actor is Staff
+  - `ext5aHubUnreachable` — ILL Hub times out; request persisted as `QUEUED_FOR_RETRY` with idempotent key
+
+- **`ReceivePartnerItemTest` (`specs/UC-14-receive-partner-item.md`):**
+  - `mainSuccessScenario` — receipt acknowledged to ILL Hub, copy held 3 days (`HELD_FOR_PICKUP`), arrival e-mail dispatched via Mail relay
+  - `ext2aUnknownIllRequestReference` — parcel matches no open ILL request (`UNKNOWN_ILL_REFERENCE`)
+  - `ext3aDamagedInTransit` — transit damage reported to ILL Hub and copy marked `QUARANTINED_FOR_RETURN` without charging Member
+  - `ext5aHoldExpiredUncollected` — 3-day pickup hold expires uncollected; marked `EXPIRED` and queued for `UC-15` return
+
+- **`ReturnPartnerItemTest` (`specs/UC-15-return-partner-item.md`):**
+  - `mainSuccessScenario` — Member's ILL loan closed immediately and return dispatch reported to Partner library via ILL Hub
+  - `ext4aPartnerItemOverdue` — late return issues `0.50`/day fine, dispatches *"fine issued"* e-mail via Mail relay, and triggers `UC-04 Pay fine` extension
+  - `ext5aHubUnreachableQueuesReturnNotice` — Member loan stays closed locally while return dispatch notice queues for background retry
+
+- **`LendCopyToPartnerTest` (`specs/UC-16-lend-copy-to-partner.md`):**
+  - `mainSuccessScenario` — inbound Partner library request allocates available, unreserved copy (`ON_ILL_LOAN`) and queues Librarian pull slip
+  - `ext2aCopyNotAvailableOrReservedLocally` — all copies on loan, reserved locally (`R3`), or reference-only; declined with `COPY_NOT_AVAILABLE`
+  - `ext4aPartnerOverdueAlert` — partner library retains copy past due date; automated overdue recall notice sent via ILL Hub
+
 ---
 
-## 3. Traceability Findings & Resolutions
+## 3. Challenge ILL & Package Dependency Justification
 
-*(Open question IDs continue sequentially from `OQ-1`–`OQ-6` recorded in `specs/UC-01`, `UC-02`, and `UC-04`.)*
+| Element | Relationship | Justification |
+|---------|--------------|---------------|
+| `ill.puml` actor | `Partner library (via ILL Hub)` drawn once on right | Follows UML role principle: acts as **supporting** actor in `UC-13`–`UC-15` (ITC initiates) and **primary** actor in `UC-16` (`Trigger` in `specs/UC-16-lend-copy-to-partner.md` starts from inbound ILL Hub request). |
+| `ill.puml` include | `UC-13 ..> UC-11 : <<include>>` | Reuses `UC-11 Authenticate` so consortium borrowing enforces `R10` (University IdP card verification, zero stored passwords). |
+| `ill.puml` extend #1 | `UC-12 .> UC-13 : <<extend>>` `[title not available in consortium]` | Optional recovery at extension point `title not available (step 3)`: when no consortium partner owns a lendable copy, eligible Staff may submit an acquisition suggestion (`UC-12`) without coupling normal ILL requests to cataloguing. |
+| `ill.puml` extend #2 | `UC-04 .> UC-15 : <<extend>>` `[partner item overdue]` | Optional settlement at extension point `partner item overdue (step 4)`: on-time partner returns finish without payment, whereas overdue returns accrue `R4` fines and offer `UC-04 Pay fine` via CampusPay. |
+| `packages.puml` DAG | `Payments`, `Catalogue` → `Inter-library loans` → `Circulation` → `Notifications` | Groups all 16 use cases into 5 cohesive packages with 7 `<<use>>` dependencies and **zero cycles** (strict topological rank `1 < 2 < 3 < 4 < 5`). Five edges trace directly to `<<include>>`/`<<extend>>` arrows (`Payments -> Circulation`: `UC-04 -> UC-11, UC-02`; `Payments -> ILL`: `UC-04 -> UC-15`; `Catalogue -> Circulation`: `UC-12 -> UC-11`; `Catalogue -> ILL`: `UC-12 -> UC-13`; `ILL -> Circulation`: `UC-13 -> UC-11`); the two edges to `Notifications` (`Circulation -> Notifications`, `ILL -> Notifications`) represent shared outbound `R8` e-mail notification dispatch via `Mail relay` (`UC-02`, `UC-14`, `UC-15`), not literal `<<include>>`/`<<extend>>` calls to `UC-10`. |
+
+---
+
+## 4. Traceability Findings & Resolutions
+
+*(Open question IDs continue sequentially from `OQ-1`–`OQ-6` recorded in `specs/UC-01`, `UC-02`, and `UC-04`, and `OQ-12`–`OQ-15` recorded in `specs/UC-13`–`UC-16` and `docs/scope.md`.)*
 
 ### Forward Analysis (`R -> UC`: requirements or clauses without clear use case coverage)
 
 1. **`R8` reservation-ready notice was mis-wired to `UC-03` in `library-v2` (Diagram Fix Applied):**
-   - *Finding:* Every `R8` notification now traces cleanly to `UC-10` (2-day due-date reminder) and `UC-02` (`5a` fine-issued e-mail, `6a` reservation-ready e-mail). Reading row `R8` reveals that `UC-03 Reserve book` does **not** send any `R8` e-mail (placing a hold happens while the book is still out on loan; the *"reservation ready"* e-mail fires only when the copy is returned in `UC-02` step `6a.2`). In `library-v2.puml`, `UC-03 --- MailRelay` was an obsolete leftover from `library-v1`.
-   - *Resolution:* **Removed `UC03 --- MailRelay` in `diagrams/library-final.puml`**, leaving `Mail relay` connected solely to `UC-02` and `UC-10`.
+   - *Finding:* Every `R8` notification traces cleanly to `UC-10` (2-day due-date reminder), `UC-02` (`5a` fine-issued e-mail, `6a` reservation-ready e-mail), `UC-14` (ILL item arrival e-mail), and `UC-15` (`4a` ILL overdue fine e-mail). `UC-03 Reserve book` does **not** send any `R8` e-mail.
+   - *Resolution:* **Removed `UC03 --- MailRelay` in `diagrams/library-final.puml`**, leaving `Mail relay` connected only to use cases that actually transmit notifications.
 
 2. **`R3` 3-day reservation hold expiry has no explicit release step (`OQ-8`):**
-   - *Finding:* `UC-03` creates a reservation, `UC-02 (6a)` starts the 3-day hold window, and `UC-01 (4a, 4b)` enforces pickup, but no step defines what happens after 3 days if the reserving member never picks up the copy.
-   - *Resolution:* **Documented on the `<<time>>` scheduler note in `diagrams/library-final.puml` and recorded `OQ-8`** for the Library Director: *When a 3-day reservation hold expires uncollected, should the daily scheduled job automatically assign the copy to the next waiting member in the queue (sending a new `R8` reservation-ready e-mail) or return it straight to `AVAILABLE`?*
+   - *Finding:* `UC-03` creates a reservation, `UC-02 (6a)` starts the 3-day hold window, and `UC-01 (4a, 4b)` enforces pickup, while `UC-14 (5a)` expires uncollected ILL holds after 3 days (`OQ-13`).
+   - *Resolution:* **Documented on the `<<time>>` scheduler note in `diagrams/library-final.puml` and recorded `OQ-8`**.
 
 3. **`R4` accruing fine on unreturned overdue loans vs. fine at return time (`OQ-9`):**
-   - *Finding:* `UC-02 (5a)` calculates the `0.50`/day fine upon return, whereas `UC-01 (3a)` blocks new loans when outstanding fines exceed `10.00`. If a member keeps a book 25 days overdue without returning it yet (`12.50` accrued), `R4` does not state whether unreturned overdue loans already count toward the `10.00` borrowing block.
-   - *Resolution:* **Recorded `OQ-9`** for the Library Director: *Does the `10.00` borrowing cap include accrued `0.50`/day charges on currently overdue open loans, or only billed fines from completed late returns?*
+   - *Finding:* `UC-02 (5a)` and `UC-15 (4a)` calculate `0.50`/day fines upon return, whereas `UC-01 (3a)` and `UC-13 (2)` block new loans when outstanding fines exceed `10.00`.
+   - *Resolution:* **Recorded `OQ-9`** for the Library Director.
 
 4. **`R10` Librarian sign-in mechanism (`OQ-10`):**
-   - *Finding:* `R10` specifies University IdP authentication for *members* (`UC-01`–`UC-04`, `UC-06`), leaving librarian authentication for `UC-07`–`UC-09` unspecified.
-   - *Resolution:* **Recorded `OQ-10`** for the Library Director: *Do librarians also authenticate through the University IdP (`UC-11`), or via a dedicated staff/admin directory?* Kept `UC-07`–`UC-09` free of `<<include>> UC-11` arrows in `library-final.puml` to avoid unverified clutter.
+   - *Finding:* `R10` specifies University IdP authentication for *members* (`UC-01`–`UC-04`, `UC-06`, `UC-12`, `UC-13`), leaving librarian authentication for `UC-07`–`UC-09`, `UC-14`, `UC-15` unspecified.
+   - *Resolution:* **Recorded `OQ-10`** for the Library Director.
 
 ### Backward Analysis (`UC -> R`: use cases with no requirement — gold plating check)
 
-1. **`UC-12 Request purchase` (and the `Student` / `Staff` actor split) has zero `x` entries in `R1`–`R10` (`OQ-7`):**
-   - *Finding:* Column `UC-12` is completely blank across `R1`–`R10`. It comes from a side remark in the director interview (*"staff may suggest titles to buy"*), whereas `actors.md` explicitly listed book purchasing/acquisition as out of scope for `R1`–`R10`. Without `UC-12`, `Student` and `Staff` have identical permissions and collapse into `Member`.
-   - *Resolution:* **Recorded `OQ-7`** for the Product Owner (Library Director): *Should `UC-12 Request purchase` (Staff only) be promoted to formal requirement `R11` for v1, or removed as gold plating and deferred to v2 (collapsing `Student`/`Staff` back into `Member`)?* Retained provisionally in `diagrams/library-final.puml` (keeping 12 use cases within the 8–12 limit and preserving the `Student`/`Staff --|> Member` generalization) with `RequestPurchaseTest` marked `@Disabled("Pending OQ-7")` until signed off.
+1. **`UC-12 Request purchase` has zero `x` entries in core `R1`–`R10` (`OQ-7`), and serves as an optional `<<extend>>` recovery for `R11` (`UC-13 3a`):**
+   - *Finding:* `UC-12` originated from a director interview remark (*"staff may suggest titles to buy"*). In the consortium ILL subsystem, it also provides the natural optional extension when a requested title is unavailable across all partner libraries (`UC-13 3a`).
+   - *Resolution:* **Assigned `Could` priority in `docs/scope.md` and recorded `OQ-7`** for the Library Director, keeping `RequestPurchaseTest` annotated with `@Disabled("Pending OQ-7")` until formally approved.
 
 2. **`UC-02 Return book` unconditionally includes `UC-11 Authenticate`, though `2a` permits unauthenticated fallback (`OQ-11`):**
-   - *Finding:* `UC02 ..> UC11 : <<include>>` models step 2 of `UC-02` (kiosk/desk asks for the card), while extension `2a` closes the loan by copy barcode alone if the IdP fails so `R2` is never blocked.
-   - *Resolution:* **Kept `UC02 ..> UC11 : <<include>>`** to match step 2 of `specs/UC-02-return-book.md` and **recorded `OQ-11`**: *Should book-drop returns allow scanning the copy barcode directly without prompting for a university card at all (making authentication optional rather than included in `UC-02`)?*
+   - *Finding:* `UC02 ..> UC11 : <<include>>` models step 2 of `UC-02`, while extension `2a` closes the loan by copy barcode alone if the IdP fails so `R2` is never blocked.
+   - *Resolution:* **Kept `UC02 ..> UC11 : <<include>>`** to match step 2 of `specs/UC-02-return-book.md` and **recorded `OQ-11`**.
 
 ### Use Case → Test Analysis (`UC -> Test`: testability gaps & resolutions)
 
-1. **Testing time-triggered `UC-10 Send due-date reminders` without sleeping:**
-   - *Finding:* `UC-10` has no human primary actor and triggers 2 days before a loan's due date.
-   - *Resolution:* Inject `java.time.Clock` into the reminder service; `SendDueDateRemindersTest` passes `Clock.fixed(...)` set to `dueDate.minusDays(2)` and verifies outgoing messages on a `MailRelayPort` spy.
+1. **Testing time-triggered `UC-10` and hold expiries (`UC-14 5a`) without sleeping:**
+   - *Resolution:* Inject `java.time.Clock` and use `Clock.fixed(...)` in `SendDueDateRemindersTest` and `ReceivePartnerItemTest`.
 
-2. **Testing external supporting actors (`University IdP`, `CampusPay`, `Mail relay`) offline and deterministically:**
-   - *Finding:* `UC-11` (`IdP`), `UC-04` (`CampusPay`), and `UC-02`/`UC-10` (`Mail relay`) talk to external systems that may reject requests or time out (`UC-01` `2a`/`2b`, `UC-02` `Special requirements`, `UC-04` `5a`/`6a`/`7a`).
-   - *Resolution:* Wrap all three external actors behind ports (`IdentityProviderPort`, `CampusPayPort`, `MailRelayPort`) and inject deterministic stubs/fakes in JUnit 6, including a failing `MailRelayPort` test in `ReturnBookTest` proving step 4 still closes the loan when e-mail delivery is down.
+2. **Testing external actors (`University IdP`, `CampusPay`, `Mail relay`, `Partner library / ILL Hub`) deterministically offline:**
+   - *Resolution:* Wrap all four external collaborators behind ports (`IdentityProviderPort`, `CampusPayPort`, `MailRelayPort`, `IllHubClientPort`) and inject Mockito 5 stubs/spies in the JUnit 6 suite.
 
 ---
 
-## 4. Consolidated Open Questions Register (`OQ-1`–`OQ-11`)
+## 5. Consolidated Open Questions Register (`OQ-1`–`OQ-15`)
 
-| ID | Source | Question for Product Owner (Library Director) | Current Assumption / Status |
-|----|--------|-----------------------------------------------|-----------------------------|
-| `OQ-1` | `UC-01` spec | What is the standard loan period, and does it differ between Students and Staff? | Assumed 28 days for all members |
-| `OQ-2` | `UC-01` spec | Is there a maximum number of concurrent open loans per member? | Assumed no cap until specified |
-| `OQ-3` | `UC-02` spec | How are overdue days rounded (`returnDate - dueDate`)? | Returning on the due date costs `0.00` |
-| `OQ-4` | `UC-02` spec | Does returning a damaged copy incur a replacement/damage fee? | Only flagged for Librarian withdrawal (`R6`) |
-| `OQ-5` | `UC-04` spec | Can fines be paid in cash at the library desk (recorded by a Librarian)? | Online via CampusPay only (`R5`) |
-| `OQ-6` | `UC-04` spec | Are partial payments of a single fine permitted? | Whole fines only |
-| `OQ-7` | Matrix (`UC-12`) | Promote Staff-only `UC-12 Request purchase` to formal requirement `R11`, or drop as gold plating? | Provisionally shown in `library-final`; test gated |
-| `OQ-8` | Matrix (`R3`) | When a 3-day reservation hold expires, auto-advance to next reserver or mark `AVAILABLE`? | Handled in daily scheduled job alongside `UC-10` |
-| `OQ-9` | Matrix (`R4`) | Do unreturned overdue loans accrue daily toward the `10.00` checkout block before return? | Checked against recorded outstanding fines |
-| `OQ-10` | Matrix (`R10`) | Do Librarians sign in via the University IdP (`UC-11`) or a separate admin directory? | `UC-07`–`UC-09` omit `<<include>> UC-11` for now |
-| `OQ-11` | Matrix (`UC-02`) | Allow anonymous book-drop returns by copy barcode without prompting for a card first? | Card prompted (`UC-11`), barcode fallback on failure (`2a`) |
+| ID | Source | Owner | Question | Current Assumption / Status |
+|----|--------|-------|----------|-----------------------------|
+| `OQ-1` | `UC-01` spec | Library Director | What is the standard loan period, and does it differ between Students and Staff? | Assumed 28 days for all members |
+| `OQ-2` | `UC-01` spec | Library Director | Is there a maximum number of concurrent open loans per member? | Assumed no cap until specified |
+| `OQ-3` | `UC-02` spec | Head of Circulation | How are overdue days rounded (`returnDate - dueDate`)? | Returning on the due date costs `0.00` |
+| `OQ-4` | `UC-02` spec | Library Director | Does returning a damaged copy incur a replacement/damage fee? | Only flagged for Librarian withdrawal (`R6`) |
+| `OQ-5` | `UC-04` spec | Finance Office | Can fines be paid in cash at the library desk (recorded by a Librarian)? | Online via CampusPay only (`R5`) |
+| `OQ-6` | `UC-04` spec | Finance Office | Are partial payments of a single fine permitted? | Whole fines only |
+| `OQ-7` | Matrix (`UC-12`) | Library Director | Ship Staff-only `UC-12 Request purchase` (and its `UC-13 3a` extension) in Phase 1 or defer? | **Could** priority; `RequestPurchaseTest` `@Disabled` |
+| `OQ-8` | Matrix (`R3`) | Head of Circulation | When a 3-day reservation hold expires, auto-advance to next reserver or mark `AVAILABLE`? | Advance to next reserver; else `AVAILABLE` |
+| `OQ-9` | Matrix (`R4`) | Library Director | Do unreturned overdue loans accrue daily toward the `10.00` checkout block before return? | Checked against recorded outstanding fines |
+| `OQ-10` | Matrix (`R10`) | University IT | Do Librarians sign in via the University IdP (`UC-11`) or a separate admin directory? | Librarian use cases omit `<<include>> UC-11` for now |
+| `OQ-11` | Matrix (`UC-02`) | Head of Circulation | Allow anonymous book-drop returns by copy barcode without prompting for a card first? | Card prompted (`UC-11`), barcode fallback (`2a`) |
+| `OQ-12` | `UC-13` spec | Library Director & Consortium Board | Is there a cap on concurrent ILL requests per Member, and any shipping charge? | Max 3 active ILL requests; `0.00` fee |
+| `OQ-13` | `UC-14` spec | Consortium ILL Working Group | Should arrived partner items be held for 5 days instead of the local 3-day hold (`R3`)? | Reuses 3-day hold (`R3`) until amended |
+| `OQ-14` | `UC-15` spec | Library Director & Finance Office | Do overdue partner items accrue the campus `0.50`/day rate (`R4`) or a consortium rate? | Uses `0.50`/day rate settled via `UC-04` |
+| `OQ-15` | `UC-16` spec | Head Librarian (Cataloguing) | Exclude single-copy titles and course-reserve textbooks from outbound partner lending? | Excluded via reference-only flag (`2a`) |

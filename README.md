@@ -12,6 +12,8 @@ java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/hello.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/context.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-v1.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-v2.puml
+java -jar tools/plantuml.jar -checkonly diagrams/library-final.puml
+java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-final.puml
 ```
 
 ## Use Cases (Task 2)
@@ -76,6 +78,37 @@ Changes from v1:
 | Generalization | 2 |
 
 Associations (16) still outnumber includes and extends (7).
+
+## Traceability, Review and Final Diagram (Task 5)
+
+Artifacts: `traceability.md`, `review.md`, and `diagrams/library-final.puml` / `library-final.png` (refined from `library-v2`).
+
+Changes from `library-v2` to `library-final`:
+
+- **Visible `UC-nn` IDs in every ellipse:** updated labels from `"Borrow book"` to `"UC-01\nBorrow book"` (all 12 use cases `UC-01`–`UC-12`).
+- **Removed obsolete `UC03 --- MailRelay`:** forward traceability (`R8` in `traceability.md`) confirmed that the *"reservation ready"* e-mail fires on return in `UC-02` step `6a.2`, not when placing a reservation in `UC-03`.
+- **Scheduler and open-question notes:** kept `«time»` internal on `UC-10 Send due-date reminders` (noting 3-day hold expiry `OQ-8`) and added a `provisional (OQ-7)` note on `UC-12 Request purchase` until promoted to `R11` or dropped.
+
+### Counts in `library-final`
+
+| Element | Count |
+|---------|-------|
+| Use cases | 12 (`UC-01` ... `UC-12`) |
+| Associations | 15 (11 primary-actor + 4 supporting-actor) |
+| `«include»` | 6 (`UC-01`, `UC-02`, `UC-03`, `UC-04`, `UC-06`, `UC-12` → `UC-11`) |
+| `«extend»` | 1 (`UC-04` → `UC-02` `[fine outstanding]`) |
+| Generalization | 2 (`Student`, `Staff` → `Member`) |
+
+Associations (15) outnumber `«include»` and `«extend»` arrows (7).
+
+### Six-Point Use Case Diagram Checklist (`diagrams/library-final.puml`)
+
+- [x] **1. System boundary:** Solid `rectangle "Campus Library System"` encloses all 12 use cases; all human and external system actors sit outside.
+- [x] **2. Every use case is a user goal:** Active *verb + object* goals (plus extracted subfunction `UC-11 Authenticate`); no UI micro-steps, DB CRUD operations, or bare nouns.
+- [x] **3. Actors are external roles only:** Roles, not individuals or devices (`Database`, `Kiosk`, and `Bob` excluded); primary actors (`Visitor`, `Student`, `Member`, `Staff`, `Librarian`) on the left, supporting systems (`University IdP`, `CampusPay`, `Mail relay`) on the right.
+- [x] **4. Relationships used sparingly with valid UML direction:** `«include»` points `base ..> included`, `«extend»` points `extension ..> base [condition]`, generalization triangle points `child --|> parent`, no decomposition chains, and associations (15) outnumber dependencies (7).
+- [x] **5. Readable in ten seconds:** 12 use cases (within 8–12), no orphan ellipses, clean Smetana PNG rendering, and `-checkonly` passes with exit code `0`.
+- [x] **6. IDs and full requirement traceability:** Every ellipse displays its `UC-01`–`UC-12` ID; `R1`–`R10` trace to use cases and planned JUnit 6 tests in `traceability.md`, with findings resolved via fixes and `OQ-1`–`OQ-11`.
 
 ## Repository Structure
 

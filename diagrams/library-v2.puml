@@ -1,0 +1,81 @@
+@startuml library-v2
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Refined Use Case Diagram (v2: include, extend, generalization) - Campus Library System
+
+' ---- primary actors (left) ----
+actor "Visitor\n(anonymous)" as Visitor
+actor "Student"   as Student
+actor "Member"    as Member
+actor "Staff"     as Staff
+actor "Librarian" as Librarian
+
+' ---- actor generalization: child --|> parent (triangle at Member) ----
+Student --|> Member
+Staff   --|> Member
+
+rectangle "Campus Library System" {
+  usecase "Search catalogue"        as UC05
+  usecase "View my account"         as UC06
+  usecase "Borrow book"             as UC01
+  usecase "Reserve book"            as UC03
+  usecase "Return book"             as UC02
+  usecase "Pay fine"                as UC04
+  usecase "Request purchase"        as UC12
+  usecase "Authenticate"            as UC11
+  usecase "Manage catalogue"        as UC07
+  usecase "Extend loan"             as UC08
+  usecase "Waive fine"              as UC09
+  usecase "Send due-date reminders" as UC10
+
+  note bottom of UC02
+    extension points
+    fine outstanding (step 5)
+  end note
+
+  note top of UC10
+    «time» / system-triggered
+    (internal scheduler, R8)
+  end note
+}
+
+' ---- supporting actors (right) ----
+actor "University IdP" as IdP        <<system>>
+actor "CampusPay"      as CampusPay  <<system>>
+actor "Mail relay"     as MailRelay  <<system>>
+
+' ---- primary associations ----
+Visitor   -- UC05
+Member    -- UC05
+Member    -- UC06
+Member    -- UC01
+Member    -- UC03
+Member    -- UC02
+Member    -- UC04
+Staff     -- UC12
+Librarian -- UC07
+Librarian -- UC08
+Librarian -- UC09
+
+' ---- include: base ..> included (R10: every use case that needs a member identity) ----
+UC06 ..> UC11 : <<include>>
+UC01 ..> UC11 : <<include>>
+UC03 ..> UC11 : <<include>>
+UC02 ..> UC11 : <<include>>
+UC04 ..> UC11 : <<include>>
+UC12 ..> UC11 : <<include>>
+
+' ---- extend: extension ..> base, with condition (R4) ----
+' (single dot keeps Pay fine and Return book in the same column)
+UC04 .> UC02 : <<extend>>\n[fine outstanding]
+
+' ---- supporting associations (only where the use case calls them) ----
+' (three dashes push the supporting actors into the right-hand column)
+UC11 -- IdP
+UC04 --- CampusPay
+UC02 --- MailRelay
+UC03 --- MailRelay
+UC10 --- MailRelay
+@enduml

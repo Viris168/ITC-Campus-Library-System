@@ -8,12 +8,26 @@
 Render any `.puml` diagram to PNG using the bundled PlantUML JAR with the built-in Smetana layout engine (no Graphviz required):
 
 ```bash
+# Validate all diagrams
+java -jar tools/plantuml.jar -checkonly diagrams/*.puml
+
+# Render individual diagrams (or pass diagrams/*.puml)
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/hello.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/context.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-v1.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-v2.puml
-java -jar tools/plantuml.jar -checkonly diagrams/library-final.puml
 java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/library-final.puml
+java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/ill.puml
+java -jar tools/plantuml.jar -Playout=smetana -tpng diagrams/packages.puml
+```
+
+## Run JUnit 6 Test Plan Skeleton (Challenge)
+
+Each use case (`UC-01`–`UC-16`) has a tagged JUnit 6 skeleton class under `src/test/java/edu/itc/library/usecases/`. All test bodies intentionally call `fail("not implemented")` (with `RequestPurchaseTest` marked `@Disabled("Pending OQ-7")`):
+
+```bash
+./mvnw -q test -Dgroups=UC-01
+./mvnw -q test -Dgroups=UC-13
 ```
 
 ## Use Cases (Task 2)
@@ -112,8 +126,10 @@ Associations (15) outnumber `«include»` and `«extend»` arrows (7).
 
 ## Repository Structure
 
-- `actors.md` — Task 1: actors, boundary, and out-of-scope decisions
-- `diagrams/` — PlantUML sources (`.puml`) and exported PNGs (`.png`)
-- `specs/` — Task 4: use case specifications and Gherkin `.feature` files
-- `traceability.md` — Task 5: requirements-to-use-cases traceability matrix
-- `review.md` — Task 5: diagram review
+- `actors.md` — Task 1: actors (`A1`–`A6` core, plus `A7` for Challenge ILL), boundary, and out-of-scope decisions
+- `diagrams/` — PlantUML sources (`.puml`) and exported PNGs (`.png`): `hello`, `context`, `library-v1`, `library-v2`, `library-final`, plus Challenge `ill` and `packages`
+- `specs/` — Task 4: core use case specifications (`UC-01`, `UC-02`, `UC-04`) and `UC-01-borrow-book.feature`, plus Challenge ILL specifications (`UC-13`–`UC-16`)
+- `traceability.md` — Task 5 (+ Challenge): `R1`–`R14` × `UC-01`–`UC-16` traceability matrix, findings, and `OQ-1`–`OQ-15`
+- `review.md` — Task 5: critique of `library-draft.puml`
+- `docs/scope.md` — Challenge: two-page consortium ILL & campus library scope document
+- `pom.xml`, `mvnw`, `src/test/java/edu/itc/library/usecases/` — Challenge: Maven + Spring Boot 4.1.1 / JUnit 6 tagged test plan skeleton (`UC-01`–`UC-16`)

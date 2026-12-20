@@ -1,0 +1,79 @@
+@startuml ill
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+title Inter-Library Loan (ILL) Subsystem - Campus Library System
+
+' ---- primary human actors (left) ----
+actor "Member"    as Member
+actor "Staff"     as Staff
+actor "Librarian" as Librarian
+
+' ---- actor generalization (triangle at Member) ----
+Staff --|> Member
+
+' ---- system boundary ----
+rectangle "Campus Library System" {
+
+  package "Inter-library loans" {
+    usecase "UC-13\nRequest inter-library loan" as UC13
+    usecase "UC-14\nReceive partner item"       as UC14
+    usecase "UC-15\nReturn partner item"        as UC15
+    usecase "UC-16\nLend copy to partner"       as UC16
+
+    note bottom of UC13
+      extension points
+      title not available (step 3)
+    end note
+
+    note bottom of UC15
+      extension points
+      partner item overdue (step 4)
+    end note
+
+    note bottom of UC16
+      triggered by Partner library
+      via ILL Hub API (R14)
+    end note
+  }
+
+  ' ---- reused use cases from sibling packages ----
+  usecase "UC-11\nAuthenticate\n(Circulation)"     as UC11
+  usecase "UC-12\nRequest purchase\n(Catalogue)"   as UC12
+  usecase "UC-04\nPay fine\n(Payments)"            as UC04
+}
+
+' ---- external system actors (right) ----
+' Partner library is drawn once: primary in UC-16, supporting in UC-13..UC-15
+actor "Partner library\n(via ILL Hub)" as PartnerLib <<system>>
+actor "University IdP"                 as IdP        <<system>>
+actor "Mail relay"                     as MailRelay  <<system>>
+actor "CampusPay"                      as CampusPay  <<system>>
+
+' ---- human actor associations (5) ----
+Member    -- UC13
+Member    -- UC04
+Staff     -- UC12
+Librarian -- UC14
+Librarian -- UC15
+
+' ---- include: base ..> included (R10 member identity) ----
+UC13 ..> UC11 : <<include>>
+UC12 ..> UC11 : <<include>>
+UC04 ..> UC11 : <<include>>
+
+' ---- extend: extension ..> base, with condition (2 justified ILL extensions) ----
+UC12 .> UC13 : <<extend>>\n[title not available\nin consortium]
+UC04 .> UC15 : <<extend>>\n[partner item overdue]
+
+' ---- external system associations (8) ----
+UC13 ---  PartnerLib
+UC14 ---  PartnerLib
+UC15 ---  PartnerLib
+UC16 ---  PartnerLib
+UC11 --   IdP
+UC14 ---  MailRelay
+UC15 ---  MailRelay
+UC04 ---- CampusPay
+@enduml

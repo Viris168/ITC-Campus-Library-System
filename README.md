@@ -5,7 +5,14 @@
 
 ## How to Render Diagrams
 
-Render any `.puml` diagram to PNG using the bundled PlantUML JAR with the built-in Smetana layout engine (no Graphviz required):
+First download PlantUML (excluded from Git to keep the repository small):
+
+```bash
+mkdir -p tools
+curl -L -o tools/plantuml.jar https://github.com/plantuml/plantuml/releases/latest/download/plantuml.jar
+```
+
+Render any `.puml` diagram to PNG using the bundled Smetana layout engine (no Graphviz required):
 
 ```bash
 # Validate all diagrams
